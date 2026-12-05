@@ -1,0 +1,11 @@
+# Use este arquivo se a pasta control-estoque for a raiz do repositório.
+services:
+  - type: web
+    name: controlestoque-victor
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
